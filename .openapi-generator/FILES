@@ -73,6 +73,7 @@ bandwidth/models/create_sync_lookup_response.py
 bandwidth/models/create_sync_lookup_response_data.py
 bandwidth/models/create_web_rtc_connection_request.py
 bandwidth/models/deactivation_event_enum.py
+bandwidth/models/decision_source.py
 bandwidth/models/device.py
 bandwidth/models/device_status_enum.py
 bandwidth/models/disconnect_callback.py
@@ -189,6 +190,7 @@ bandwidth/models/status_callback.py
 bandwidth/models/status_callback_message.py
 bandwidth/models/status_callback_type_enum.py
 bandwidth/models/stir_shaken.py
+bandwidth/models/submission_status.py
 bandwidth/models/sync_lookup_request.py
 bandwidth/models/telephone_number.py
 bandwidth/models/tfv_basic_authentication.py
@@ -211,6 +213,7 @@ bandwidth/models/update_conference.py
 bandwidth/models/update_conference_member.py
 bandwidth/models/verification_denial_webhook.py
 bandwidth/models/verification_request.py
+bandwidth/models/verification_status.py
 bandwidth/models/verification_update_request.py
 bandwidth/models/verification_webhook.py
 bandwidth/models/verify_code_request.py
@@ -280,6 +283,7 @@ docs/CreateSyncLookupResponse.md
 docs/CreateSyncLookupResponseData.md
 docs/CreateWebRtcConnectionRequest.md
 docs/DeactivationEventEnum.md
+docs/DecisionSource.md
 docs/Device.md
 docs/DeviceStatusEnum.md
 docs/DisconnectCallback.md
@@ -404,6 +408,7 @@ docs/StatusCallback.md
 docs/StatusCallbackMessage.md
 docs/StatusCallbackTypeEnum.md
 docs/StirShaken.md
+docs/SubmissionStatus.md
 docs/SyncLookupRequest.md
 docs/TelephoneNumber.md
 docs/TfvBasicAuthentication.md
@@ -428,6 +433,7 @@ docs/UpdateConference.md
 docs/UpdateConferenceMember.md
 docs/VerificationDenialWebhook.md
 docs/VerificationRequest.md
+docs/VerificationStatus.md
 docs/VerificationUpdateRequest.md
 docs/VerificationWebhook.md
 docs/VerifyCodeRequest.md

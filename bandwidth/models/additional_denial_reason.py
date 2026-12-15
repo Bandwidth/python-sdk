@@ -19,7 +19,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -30,8 +30,9 @@ class AdditionalDenialReason(BaseModel):
     status_code: StrictInt = Field(description="Reason code for denial.", alias="statusCode")
     reason: StrictStr = Field(description="Explanation for why a verification request was declined.")
     resubmit_allowed: StrictBool = Field(description="Whether a Toll-Free Verification request qualifies for resubmission via PUT.", alias="resubmitAllowed")
+    rejection_code: Optional[StrictStr] = Field(default=None, description="Code for the denial reason, as a string.  - Codes from Bandwidth's review have a `TF-` prefix (for example, `TF-4001`). - Codes from Bandwidth's third-party verification partner have no prefix (for example, `4001` or `1101`).  The numeric part matches the integer denial code returned alongside it.  For a list of rejection codes and what they mean, see [Bandwidth Toll-Free Vetting Rejection Reasons](https://www.bandwidth.com/support/en/articles/18182873-bandwidth-toll-free-vetting-rejection-reasons).  **This field will be present starting February 2, 2027.**", alias="rejectionCode")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["statusCode", "reason", "resubmitAllowed"]
+    __properties: ClassVar[List[str]] = ["statusCode", "reason", "resubmitAllowed", "rejectionCode"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -79,6 +80,11 @@ class AdditionalDenialReason(BaseModel):
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
+        # set to None if rejection_code (nullable) is None
+        # and model_fields_set contains the field
+        if self.rejection_code is None and "rejection_code" in self.model_fields_set:
+            _dict['rejectionCode'] = None
+
         return _dict
 
     @classmethod
@@ -93,7 +99,8 @@ class AdditionalDenialReason(BaseModel):
         _obj = cls.model_validate({
             "statusCode": obj.get("statusCode"),
             "reason": obj.get("reason"),
-            "resubmitAllowed": obj.get("resubmitAllowed")
+            "resubmitAllowed": obj.get("resubmitAllowed"),
+            "rejectionCode": obj.get("rejectionCode")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
