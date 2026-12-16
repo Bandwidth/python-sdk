@@ -58,6 +58,7 @@ class TestInitiateCallback(unittest.TestCase):
                     verstat = 'Tn-Verification-Passed', 
                     attestation_indicator = 'A', 
                     originating_id = '99759086-1335-11ed-9bcf-5f7d464e91af', ),
+                identity = 'eyJhbGciOiJFUzI1NiJ9.eyJhdHRlc3QiOiJBIn0.c2ln;info=<https://cert.example/cert.pem>;alg=ES256;ppt=shaken',
                 uui='bXktdXVp',
                 sip_call_id = 'sipCallIdExample',
                 sip_headers = {
@@ -95,6 +96,7 @@ class TestInitiateCallback(unittest.TestCase):
         assert instance.stir_shaken.verstat == 'Tn-Verification-Passed'
         assert instance.stir_shaken.attestation_indicator == 'A'
         assert instance.stir_shaken.originating_id == '99759086-1335-11ed-9bcf-5f7d464e91af'
+        assert instance.identity == 'eyJhbGciOiJFUzI1NiJ9.eyJhdHRlc3QiOiJBIn0.c2ln;info=<https://cert.example/cert.pem>;alg=ES256;ppt=shaken'
         assert instance.uui == 'bXktdXVp'
         assert instance.sip_call_id == 'sipCallIdExample'
         assert instance.sip_headers == {
