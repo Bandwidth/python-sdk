@@ -6431,7 +6431,7 @@ components:
       nullable: true
       type: integer
       example: 1101
-    decisionSource:
+    decisionSourceEnum:
       type: string
       nullable: true
       description: >-
@@ -6452,7 +6452,7 @@ components:
         - BANDWIDTH
         - PARTNER
       example: BANDWIDTH
-    verificationStatus:
+    verificationStatusEnum:
       type: string
       nullable: true
       description: >-
@@ -6490,7 +6490,7 @@ components:
         - VERIFIED
         - UNVERIFIED
       example: VERIFIED
-    submissionStatus:
+    submissionStatusEnum:
       type: string
       nullable: true
       description: >-
@@ -6955,11 +6955,11 @@ components:
         status:
           $ref: '#/components/schemas/tfvUnverifiedStatus'
         decisionSource:
-          $ref: '#/components/schemas/decisionSource'
+          $ref: '#/components/schemas/decisionSourceEnum'
         verificationStatus:
-          $ref: '#/components/schemas/verificationStatus'
+          $ref: '#/components/schemas/verificationStatusEnum'
         submissionStatus:
-          $ref: '#/components/schemas/submissionStatus'
+          $ref: '#/components/schemas/submissionStatusEnum'
         blocked:
           $ref: '#/components/schemas/blocked'
         blockedReason:
@@ -6974,11 +6974,11 @@ components:
         status:
           $ref: '#/components/schemas/tfvCallbackStatusEnum'
         decisionSource:
-          $ref: '#/components/schemas/decisionSource'
+          $ref: '#/components/schemas/decisionSourceEnum'
         verificationStatus:
-          $ref: '#/components/schemas/verificationStatus'
+          $ref: '#/components/schemas/verificationStatusEnum'
         submissionStatus:
-          $ref: '#/components/schemas/submissionStatus'
+          $ref: '#/components/schemas/submissionStatusEnum'
         internalTicketNumber:
           $ref: '#/components/schemas/internalTicketNumberForWebhook'
     blockedWebhook:
@@ -6991,11 +6991,11 @@ components:
         status:
           $ref: '#/components/schemas/tfvCallbackStatusEnum'
         decisionSource:
-          $ref: '#/components/schemas/decisionSource'
+          $ref: '#/components/schemas/decisionSourceEnum'
         verificationStatus:
-          $ref: '#/components/schemas/verificationStatus'
+          $ref: '#/components/schemas/verificationStatusEnum'
         submissionStatus:
-          $ref: '#/components/schemas/submissionStatus'
+          $ref: '#/components/schemas/submissionStatusEnum'
         internalTicketNumber:
           $ref: '#/components/schemas/internalTicketNumberForWebhook'
         blocked:
@@ -7352,11 +7352,11 @@ components:
         resubmitAllowed:
           $ref: '#/components/schemas/resubmitAllowed'
         decisionSource:
-          $ref: '#/components/schemas/decisionSource'
+          $ref: '#/components/schemas/decisionSourceEnum'
         verificationStatus:
-          $ref: '#/components/schemas/verificationStatus'
+          $ref: '#/components/schemas/verificationStatusEnum'
         submissionStatus:
-          $ref: '#/components/schemas/submissionStatus'
+          $ref: '#/components/schemas/submissionStatusEnum'
         createdDateTime:
           type: string
           description: Date and time the verification request was created.

@@ -93,7 +93,7 @@ __all__ = [
     "CreateSyncLookupResponseData",
     "CreateWebRtcConnectionRequest",
     "DeactivationEventEnum",
-    "DecisionSource",
+    "DecisionSourceEnum",
     "Device",
     "DeviceStatusEnum",
     "DisconnectCallback",
@@ -210,7 +210,7 @@ __all__ = [
     "StatusCallbackMessage",
     "StatusCallbackTypeEnum",
     "StirShaken",
-    "SubmissionStatus",
+    "SubmissionStatusEnum",
     "SyncLookupRequest",
     "TelephoneNumber",
     "TfvBasicAuthentication",
@@ -233,7 +233,7 @@ __all__ = [
     "UpdateConferenceMember",
     "VerificationDenialWebhook",
     "VerificationRequest",
-    "VerificationStatus",
+    "VerificationStatusEnum",
     "VerificationUpdateRequest",
     "VerificationWebhook",
     "VerifyCodeRequest",
@@ -327,7 +327,7 @@ from bandwidth.models.create_sync_lookup_response import CreateSyncLookupRespons
 from bandwidth.models.create_sync_lookup_response_data import CreateSyncLookupResponseData as CreateSyncLookupResponseData
 from bandwidth.models.create_web_rtc_connection_request import CreateWebRtcConnectionRequest as CreateWebRtcConnectionRequest
 from bandwidth.models.deactivation_event_enum import DeactivationEventEnum as DeactivationEventEnum
-from bandwidth.models.decision_source import DecisionSource as DecisionSource
+from bandwidth.models.decision_source_enum import DecisionSourceEnum as DecisionSourceEnum
 from bandwidth.models.device import Device as Device
 from bandwidth.models.device_status_enum import DeviceStatusEnum as DeviceStatusEnum
 from bandwidth.models.disconnect_callback import DisconnectCallback as DisconnectCallback
@@ -444,7 +444,7 @@ from bandwidth.models.status_callback import StatusCallback as StatusCallback
 from bandwidth.models.status_callback_message import StatusCallbackMessage as StatusCallbackMessage
 from bandwidth.models.status_callback_type_enum import StatusCallbackTypeEnum as StatusCallbackTypeEnum
 from bandwidth.models.stir_shaken import StirShaken as StirShaken
-from bandwidth.models.submission_status import SubmissionStatus as SubmissionStatus
+from bandwidth.models.submission_status_enum import SubmissionStatusEnum as SubmissionStatusEnum
 from bandwidth.models.sync_lookup_request import SyncLookupRequest as SyncLookupRequest
 from bandwidth.models.telephone_number import TelephoneNumber as TelephoneNumber
 from bandwidth.models.tfv_basic_authentication import TfvBasicAuthentication as TfvBasicAuthentication
@@ -467,7 +467,7 @@ from bandwidth.models.update_conference import UpdateConference as UpdateConfere
 from bandwidth.models.update_conference_member import UpdateConferenceMember as UpdateConferenceMember
 from bandwidth.models.verification_denial_webhook import VerificationDenialWebhook as VerificationDenialWebhook
 from bandwidth.models.verification_request import VerificationRequest as VerificationRequest
-from bandwidth.models.verification_status import VerificationStatus as VerificationStatus
+from bandwidth.models.verification_status_enum import VerificationStatusEnum as VerificationStatusEnum
 from bandwidth.models.verification_update_request import VerificationUpdateRequest as VerificationUpdateRequest
 from bandwidth.models.verification_webhook import VerificationWebhook as VerificationWebhook
 from bandwidth.models.verify_code_request import VerifyCodeRequest as VerifyCodeRequest

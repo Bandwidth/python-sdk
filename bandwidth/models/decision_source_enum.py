@@ -19,7 +19,7 @@ from enum import Enum
 from typing_extensions import Self
 
 
-class DecisionSource(str, Enum):
+class DecisionSourceEnum(str, Enum):
     """
     Who made the verification decision for the toll-free number.  - `BANDWIDTH`: Bandwidth made the decision. - `PARTNER`: Bandwidth's third-party verification partner made the decision.  This field is `null` or omitted if no decision has been made.  **This field will be present starting February 2, 2027.**
     """
@@ -32,7 +32,7 @@ class DecisionSource(str, Enum):
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:
-        """Create an instance of DecisionSource from a JSON string"""
+        """Create an instance of DecisionSourceEnum from a JSON string"""
         return cls(json.loads(json_str))
 
 

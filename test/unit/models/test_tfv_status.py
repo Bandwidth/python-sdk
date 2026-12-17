@@ -44,6 +44,7 @@ class TestTfvStatus(unittest.TestCase):
                 internal_ticket_number = 'acde070d-8c4c-4f0d-9d8a-162843c10333',
                 decline_reason_description = 'Invalid Information - Can\'t Validate URL - Website is not accessible / not available',
                 denial_status_code = 511,
+                rejection_code = 'TF-4001',
                 additional_denial_reasons= [
                     AdditionalDenialReason(
                         status_code = 511,
@@ -52,6 +53,9 @@ class TestTfvStatus(unittest.TestCase):
                     )
                 ],
                 resubmit_allowed = True,
+                decision_source = 'BANDWIDTH',
+                verification_status = 'VERIFIED',
+                submission_status = 'APPROVED',
                 created_date_time = '2021-06-08T06:45:13Z',
                 modified_date_time = '2021-06-08T06:45:13Z',
                 submission = TfvSubmissionInfo(
@@ -105,6 +109,7 @@ class TestTfvStatus(unittest.TestCase):
         assert instance.internal_ticket_number == 'acde070d-8c4c-4f0d-9d8a-162843c10333'
         assert instance.decline_reason_description == 'Invalid Information - Can\'t Validate URL - Website is not accessible / not available'
         assert instance.denial_status_code == 511
+        assert instance.rejection_code == 'TF-4001'
         assert isinstance(instance.additional_denial_reasons, list)
         assert len(instance.additional_denial_reasons) == 1
         assert isinstance(instance.additional_denial_reasons[0], AdditionalDenialReason)
@@ -112,6 +117,9 @@ class TestTfvStatus(unittest.TestCase):
         assert instance.additional_denial_reasons[0].reason == "Invalid Information - Can't Validate URL - Website is not accessible / not available"
         assert instance.additional_denial_reasons[0].resubmit_allowed == True
         assert instance.resubmit_allowed == True
+        assert instance.decision_source == 'BANDWIDTH'
+        assert instance.verification_status == 'VERIFIED'
+        assert instance.submission_status == 'APPROVED'
         assert isinstance(instance.created_date_time, datetime)
         assert isinstance(instance.modified_date_time, datetime)
         assert isinstance(instance.submission, TfvSubmissionInfo)

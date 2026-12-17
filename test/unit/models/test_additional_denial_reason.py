@@ -35,7 +35,8 @@ class TestAdditionalDenialReason(unittest.TestCase):
             return AdditionalDenialReason(
                 status_code = 511,
                 reason = "Invalid Information - Can't Validate URL - Website is not accessible / not available",
-                resubmit_allowed = True
+                resubmit_allowed = True,
+                rejection_code = 'TF-4001'
             )
         else:
             return AdditionalDenialReason(
@@ -52,6 +53,7 @@ class TestAdditionalDenialReason(unittest.TestCase):
         assert instance.status_code == 511
         assert instance.reason == "Invalid Information - Can't Validate URL - Website is not accessible / not available"
         assert instance.resubmit_allowed == True
+        assert instance.rejection_code == 'TF-4001'
 
 if __name__ == '__main__':
     unittest.main()

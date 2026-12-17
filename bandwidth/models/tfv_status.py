@@ -23,11 +23,11 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, Strict
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from bandwidth.models.additional_denial_reason import AdditionalDenialReason
-from bandwidth.models.decision_source import DecisionSource
-from bandwidth.models.submission_status import SubmissionStatus
+from bandwidth.models.decision_source_enum import DecisionSourceEnum
+from bandwidth.models.submission_status_enum import SubmissionStatusEnum
 from bandwidth.models.tfv_status_enum import TfvStatusEnum
 from bandwidth.models.tfv_submission_info import TfvSubmissionInfo
-from bandwidth.models.verification_status import VerificationStatus
+from bandwidth.models.verification_status_enum import VerificationStatusEnum
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -43,9 +43,9 @@ class TfvStatus(BaseModel):
     rejection_code: Optional[StrictStr] = Field(default=None, description="Code for the denial reason, as a string.  - Codes from Bandwidth's review have a `TF-` prefix (for example, `TF-4001`). - Codes from Bandwidth's third-party verification partner have no prefix (for example, `4001` or `1101`).  The numeric part matches the integer denial code returned alongside it.  For a list of rejection codes and what they mean, see [Bandwidth Toll-Free Vetting Rejection Reasons](https://www.bandwidth.com/support/en/articles/18182873-bandwidth-toll-free-vetting-rejection-reasons).  **This field will be present starting February 2, 2027.**", alias="rejectionCode")
     additional_denial_reasons: Optional[List[AdditionalDenialReason]] = Field(default=None, description="An optional list of denial reasons in addition to declineReasonDescription when multiple reasons apply.", alias="additionalDenialReasons")
     resubmit_allowed: Optional[StrictBool] = Field(default=None, description="Whether a Toll-Free Verification request qualifies for resubmission via PUT.", alias="resubmitAllowed")
-    decision_source: Optional[DecisionSource] = Field(default=None, alias="decisionSource")
-    verification_status: Optional[VerificationStatus] = Field(default=None, alias="verificationStatus")
-    submission_status: Optional[SubmissionStatus] = Field(default=None, alias="submissionStatus")
+    decision_source: Optional[DecisionSourceEnum] = Field(default=None, alias="decisionSource")
+    verification_status: Optional[VerificationStatusEnum] = Field(default=None, alias="verificationStatus")
+    submission_status: Optional[SubmissionStatusEnum] = Field(default=None, alias="submissionStatus")
     created_date_time: Optional[datetime] = Field(default=None, description="Date and time the verification request was created.", alias="createdDateTime")
     modified_date_time: Optional[datetime] = Field(default=None, description="Date and time the verification request was last modified.", alias="modifiedDateTime")
     submission: Optional[TfvSubmissionInfo] = None

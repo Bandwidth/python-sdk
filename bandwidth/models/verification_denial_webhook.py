@@ -22,9 +22,9 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, Strict
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from bandwidth.models.additional_denial_reason import AdditionalDenialReason
-from bandwidth.models.decision_source import DecisionSource
-from bandwidth.models.submission_status import SubmissionStatus
-from bandwidth.models.verification_status import VerificationStatus
+from bandwidth.models.decision_source_enum import DecisionSourceEnum
+from bandwidth.models.submission_status_enum import SubmissionStatusEnum
+from bandwidth.models.verification_status_enum import VerificationStatusEnum
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -41,9 +41,9 @@ class VerificationDenialWebhook(BaseModel):
     phone_number: Optional[Annotated[str, Field(min_length=12, strict=True, max_length=12)]] = Field(default=None, description="Toll-free telephone number in E.164 format.", alias="phoneNumber")
     resubmit_allowed: Optional[StrictBool] = Field(default=None, description="Whether a Toll-Free Verification request qualifies for resubmission via PUT.", alias="resubmitAllowed")
     status: Optional[StrictStr] = 'UNVERIFIED'
-    decision_source: Optional[DecisionSource] = Field(default=None, alias="decisionSource")
-    verification_status: Optional[VerificationStatus] = Field(default=None, alias="verificationStatus")
-    submission_status: Optional[SubmissionStatus] = Field(default=None, alias="submissionStatus")
+    decision_source: Optional[DecisionSourceEnum] = Field(default=None, alias="decisionSource")
+    verification_status: Optional[VerificationStatusEnum] = Field(default=None, alias="verificationStatus")
+    submission_status: Optional[SubmissionStatusEnum] = Field(default=None, alias="submissionStatus")
     blocked: Optional[StrictBool] = Field(default=None, description="Whether a Toll-Free Verification is blocked. This attribute will only be defined when the number is blocked.")
     blocked_reason: Optional[StrictStr] = Field(default=None, description="The reason why the Toll-Free Verification is blocked. This attribute will only be defined when the number is blocked.", alias="blockedReason")
     additional_properties: Dict[str, Any] = {}

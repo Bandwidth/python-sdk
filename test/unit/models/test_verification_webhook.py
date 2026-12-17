@@ -36,6 +36,9 @@ class TestVerificationWebhook(unittest.TestCase):
                 account_id = '1234567',
                 phone_number = '+18005555555',
                 status = 'VERIFIED',
+                decision_source = 'BANDWIDTH',
+                verification_status = 'VERIFIED',
+                submission_status = 'APPROVED',
                 internal_ticket_number = 'acde070d-8c4c-4f0d-9d8a-162843c10333'
             )
         else:
@@ -50,6 +53,9 @@ class TestVerificationWebhook(unittest.TestCase):
         assert instance.account_id == '1234567'
         assert instance.phone_number == '+18005555555'
         assert instance.status == 'VERIFIED'
+        assert instance.decision_source == 'BANDWIDTH'
+        assert instance.verification_status == 'VERIFIED'
+        assert instance.submission_status == 'APPROVED'
         assert instance.internal_ticket_number == 'acde070d-8c4c-4f0d-9d8a-162843c10333'
 
 if __name__ == '__main__':
