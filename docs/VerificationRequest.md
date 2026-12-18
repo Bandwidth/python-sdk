@@ -9,14 +9,14 @@ Name | Type | Description | Notes
 **business_contact** | [**Contact**](Contact.md) |  | 
 **message_volume** | **int** | Estimated monthly volume of messages from the toll-free number. | 
 **phone_numbers** | **List[str]** |  | 
-**use_case** | **str** | The category of the use case. | 
+**use_case** | **str** | The category of the use case. Must be a single value that exactly matches one of the values returned by &#x60;GET /tollFreeVerification/useCases&#x60;. Starting February 2, 2027, requests with a value that is not on that list will be rejected. | 
 **use_case_summary** | **str** | A general idea of the use case and customer. | 
 **production_message_content** | **str** | Example of message content. | 
 **opt_in_workflow** | [**OptInWorkflow**](OptInWorkflow.md) |  | 
 **additional_information** | **str** | Any additional information. | [optional] 
 **isv_reseller** | **str** | ISV name. | [optional] 
-**privacy_policy_url** | **str** | The Toll-Free Verification request privacy policy URL. | [optional] 
-**terms_and_conditions_url** | **str** | The Toll-Free Verification request terms and conditions policy URL. | [optional] 
+**privacy_policy_url** | **str** | The Toll-Free Verification request privacy policy URL. This field will become required in February 2027. | [optional] 
+**terms_and_conditions_url** | **str** | The Toll-Free Verification request terms and conditions policy URL. This field will become required in February 2027. | [optional] 
 **business_dba** | **str** | The company &#39;Doing Business As&#39;. | [optional] 
 **business_registration_number** | **str** | Government-issued business identifying number.  **As of October 19th, 2026 this field is required when &#x60;businessEntityType&#x60; is _not_ &#x60;SOLE_PROPRIETOR&#x60;. If this field is provided, &#x60;businessRegistrationType&#x60; and &#x60;businessRegistrationIssuingCountry&#x60; are also required.**  | [optional] 
 **business_registration_type** | [**BusinessRegistrationTypeEnum**](BusinessRegistrationTypeEnum.md) |  | [optional] 

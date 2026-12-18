@@ -1406,8 +1406,8 @@ paths:
         Submit a request for verification of a toll-free phone number.
 
 
-        **Upcoming change (effective January 2027):** If any phone number in the
-        request already has a verification in progress, the request will be
+        **Upcoming change (effective February 2, 2027):** If any phone number in
+        the request already has a verification in progress, the request will be
         rejected with a `409 Conflict`.
 
         This check is all-or-nothing: if a single phone number conflicts, the
@@ -1494,8 +1494,8 @@ paths:
         and a `400` if the existing request is not eligible for resubmission.
 
 
-        **Upcoming change (effective January 2027):** If a verification for the
-        phone number is in progress, the update will be rejected with a `409
+        **Upcoming change (effective February 2, 2027):** If a verification for
+        the phone number is in progress, the update will be rejected with a `409
         Conflict`.
       operationId: updateTollFreeVerificationRequest
       parameters:
@@ -1532,8 +1532,8 @@ paths:
         Delete a toll-free verification submission for a toll-free number.
 
 
-        **Upcoming change (effective January 2027):** If a verification for the
-        phone number is in progress, it will be cancelled and the submission
+        **Upcoming change (effective February 2, 2027):** If a verification for
+        the phone number is in progress, it will be cancelled and the submission
         will then be deleted asynchronously.
       operationId: deleteVerificationRequest
       parameters:
@@ -6425,12 +6425,134 @@ components:
     denialStatusCode:
       description: Reason code for denial.
       type: integer
-      example: 511
+      example: 1101
     denialStatusCodeNullable:
       description: Reason code for denial.
       nullable: true
       type: integer
-      example: 511
+      example: 1101
+    decisionSourceEnum:
+      type: string
+      nullable: true
+      description: >-
+        Who made the verification decision for the toll-free number.
+
+
+        - `BANDWIDTH`: Bandwidth made the decision.
+
+        - `PARTNER`: Bandwidth's third-party verification partner made the
+        decision.
+
+
+        This field is `null` or omitted if no decision has been made.
+
+
+        **This field will be present starting February 2, 2027.**
+      enum:
+        - BANDWIDTH
+        - PARTNER
+      example: BANDWIDTH
+    verificationStatusEnum:
+      type: string
+      nullable: true
+      description: >-
+        The verification status of the toll-free number itself, separate from
+        the status of its most recent submission (see `submissionStatus`).
+
+
+        - `VERIFIED`: The toll-free number is verified. A number becomes
+        `VERIFIED` when Bandwidth's third-party verification partner approves a
+        submission.
+
+        - `UNVERIFIED`: The toll-free number is not verified. A number becomes
+        `UNVERIFIED` when the partner rejects a submission that does not qualify
+        for resubmission (`resubmitAllowed` is `false`), when the time allowed
+        to resubmit a rejected submission runs out, or when the number is
+        blocked (`blocked` is `true`).
+
+
+        Nothing else changes this field. For example, a verified number with a
+        new submission in progress has `verificationStatus` `VERIFIED` and
+        `submissionStatus` `PENDING`. A verified number whose new submission was
+        rejected has `VERIFIED` and `REJECTED` if the rejection came from
+        Bandwidth's review, or while the submission still qualifies for
+        resubmission.
+
+
+        The existing `status` field is unchanged and is still returned.
+
+
+        This field is `null` or omitted if it has no value.
+
+
+        **This field will be present starting February 2, 2027.**
+      enum:
+        - VERIFIED
+        - UNVERIFIED
+      example: VERIFIED
+    submissionStatusEnum:
+      type: string
+      nullable: true
+      description: >-
+        The status of the most recent verification submission for the toll-free
+        number, separate from the verification status of the number itself (see
+        `verificationStatus`).
+
+
+        - `PENDING`: The submission is pending a decision.
+
+        - `BW_VETTING_SUCCESS`: The submission has passed Bandwidth's vetting.
+
+        - `APPROVED`: The submission was approved.
+
+        - `REJECTED`: The submission was rejected.
+
+
+        A pending submission does not change `verificationStatus`, and a
+        rejected one does not always change it. A verified number can have
+        `verificationStatus` `VERIFIED` with `submissionStatus` `PENDING`, or
+        with `REJECTED` if the rejection came from Bandwidth's review or while
+        the submission still qualifies for resubmission. See
+        `verificationStatus`.
+
+
+        The existing `status` field is unchanged and is still returned.
+
+
+        This field is `null` or omitted if it has no value.
+
+
+        **This field will be present starting February 2, 2027.**
+      enum:
+        - PENDING
+        - APPROVED
+        - REJECTED
+        - BW_VETTING_SUCCESS
+      example: APPROVED
+    rejectionCode:
+      type: string
+      nullable: true
+      description: >-
+        Code for the denial reason, as a string.
+
+
+        - Codes from Bandwidth's review have a `TF-` prefix (for example,
+        `TF-4001`).
+
+        - Codes from Bandwidth's third-party verification partner have no prefix
+        (for example, `4001` or `1101`).
+
+
+        The numeric part matches the integer denial code returned alongside it.
+
+
+        For a list of rejection codes and what they mean, see [Bandwidth
+        Toll-Free Vetting Rejection
+        Reasons](https://www.bandwidth.com/support/en/articles/18182873-bandwidth-toll-free-vetting-rejection-reasons).
+
+
+        **This field will be present starting February 2, 2027.**
+      example: TF-4001
     resubmitAllowed:
       description: >-
         Whether a Toll-Free Verification request qualifies for resubmission via
@@ -6446,6 +6568,8 @@ components:
           $ref: '#/components/schemas/declineReasonDescription'
         resubmitAllowed:
           $ref: '#/components/schemas/resubmitAllowed'
+        rejectionCode:
+          $ref: '#/components/schemas/rejectionCode'
       required:
         - statusCode
         - reason
@@ -6463,12 +6587,16 @@ components:
       example: Toll-free number was used to send spam messages
       type: string
     privacyPolicyUrl:
-      description: The Toll-Free Verification request privacy policy URL.
+      description: >-
+        The Toll-Free Verification request privacy policy URL. This field will
+        become required in February 2027.
       maxLength: 500
       example: http://your-company.com/privacyPolicy
       type: string
     termsAndConditionsUrl:
-      description: The Toll-Free Verification request terms and conditions policy URL.
+      description: >-
+        The Toll-Free Verification request terms and conditions policy URL. This
+        field will become required in February 2027.
       maxLength: 500
       example: http://your-company.com/termsAndConditions
       type: string
@@ -6804,16 +6932,20 @@ components:
           items:
             $ref: '#/components/schemas/additionalDenialReason'
           example:
-            - statusCode: 512
+            - statusCode: 8105
               reason: Reason A
               resubmitAllowed: true
-            - statusCode: 513
+              rejectionCode: TF-8105
+            - statusCode: 9102
               reason: Reason B
               resubmitAllowed: true
+              rejectionCode: TF-9102
         declineReasonDescription:
           $ref: '#/components/schemas/declineReasonDescription'
         denialStatusCode:
           $ref: '#/components/schemas/denialStatusCode'
+        rejectionCode:
+          $ref: '#/components/schemas/rejectionCode'
         internalTicketNumber:
           $ref: '#/components/schemas/internalTicketNumberForWebhook'
         phoneNumber:
@@ -6822,6 +6954,12 @@ components:
           $ref: '#/components/schemas/resubmitAllowed'
         status:
           $ref: '#/components/schemas/tfvUnverifiedStatus'
+        decisionSource:
+          $ref: '#/components/schemas/decisionSourceEnum'
+        verificationStatus:
+          $ref: '#/components/schemas/verificationStatusEnum'
+        submissionStatus:
+          $ref: '#/components/schemas/submissionStatusEnum'
         blocked:
           $ref: '#/components/schemas/blocked'
         blockedReason:
@@ -6835,6 +6973,12 @@ components:
           $ref: '#/components/schemas/tfPhoneNumber'
         status:
           $ref: '#/components/schemas/tfvCallbackStatusEnum'
+        decisionSource:
+          $ref: '#/components/schemas/decisionSourceEnum'
+        verificationStatus:
+          $ref: '#/components/schemas/verificationStatusEnum'
+        submissionStatus:
+          $ref: '#/components/schemas/submissionStatusEnum'
         internalTicketNumber:
           $ref: '#/components/schemas/internalTicketNumberForWebhook'
     blockedWebhook:
@@ -6846,6 +6990,12 @@ components:
           $ref: '#/components/schemas/tfPhoneNumber'
         status:
           $ref: '#/components/schemas/tfvCallbackStatusEnum'
+        decisionSource:
+          $ref: '#/components/schemas/decisionSourceEnum'
+        verificationStatus:
+          $ref: '#/components/schemas/verificationStatusEnum'
+        submissionStatus:
+          $ref: '#/components/schemas/submissionStatusEnum'
         internalTicketNumber:
           $ref: '#/components/schemas/internalTicketNumberForWebhook'
         blocked:
@@ -7011,7 +7161,11 @@ components:
         - COVID-19 Alerts
     useCase:
       type: string
-      description: The category of the use case.
+      description: >-
+        The category of the use case. Must be a single value that exactly
+        matches one of the values returned by `GET
+        /tollFreeVerification/useCases`. Starting February 2, 2027, requests
+        with a value that is not on that list will be rejected.
       minLength: 0
       maxLength: 500
       example: 2FA
@@ -7176,6 +7330,8 @@ components:
           $ref: '#/components/schemas/declineReasonDescription'
         denialStatusCode:
           $ref: '#/components/schemas/denialStatusCodeNullable'
+        rejectionCode:
+          $ref: '#/components/schemas/rejectionCode'
         additionalDenialReasons:
           description: >-
             An optional list of denial reasons in addition to
@@ -7185,14 +7341,22 @@ components:
           items:
             $ref: '#/components/schemas/additionalDenialReason'
           example:
-            - statusCode: 512
+            - statusCode: 8105
               reason: Reason A
               resubmitAllowed: true
-            - statusCode: 513
+              rejectionCode: TF-8105
+            - statusCode: 9102
               reason: Reason B
               resubmitAllowed: true
+              rejectionCode: TF-9102
         resubmitAllowed:
           $ref: '#/components/schemas/resubmitAllowed'
+        decisionSource:
+          $ref: '#/components/schemas/decisionSourceEnum'
+        verificationStatus:
+          $ref: '#/components/schemas/verificationStatusEnum'
+        submissionStatus:
+          $ref: '#/components/schemas/submissionStatusEnum'
         createdDateTime:
           type: string
           description: Date and time the verification request was created.

@@ -37,10 +37,14 @@ class TestVerificationDenialWebhook(unittest.TestCase):
                 additional_denial_reasons = [{"statusCode":512,"reason":"Reason A","resubmitAllowed":True},{"statusCode":513,"reason":"Reason B","resubmitAllowed":True}],
                 decline_reason_description = 'Invalid Information - Can\'t Validate URL - Website is not accessible / not available',
                 denial_status_code = 511,
+                rejection_code = 'TF-4001',
                 internal_ticket_number = 'acde070d-8c4c-4f0d-9d8a-162843c10333',
                 phone_number = '+18005555555',
                 resubmit_allowed = True,
                 status = 'UNVERIFIED',
+                decision_source = 'BANDWIDTH',
+                verification_status = 'UNVERIFIED',
+                submission_status = 'REJECTED',
                 blocked = True,
                 blocked_reason = 'Blocked Reason'
             )
@@ -64,10 +68,14 @@ class TestVerificationDenialWebhook(unittest.TestCase):
         assert instance.additional_denial_reasons[1].resubmit_allowed == True
         assert instance.decline_reason_description == 'Invalid Information - Can\'t Validate URL - Website is not accessible / not available'
         assert instance.denial_status_code == 511
+        assert instance.rejection_code == 'TF-4001'
         assert instance.internal_ticket_number == 'acde070d-8c4c-4f0d-9d8a-162843c10333'
         assert instance.phone_number == '+18005555555'
         assert instance.resubmit_allowed == True
         assert instance.status == 'UNVERIFIED'
+        assert instance.decision_source == 'BANDWIDTH'
+        assert instance.verification_status == 'UNVERIFIED'
+        assert instance.submission_status == 'REJECTED'
         assert instance.blocked == True
         assert instance.blocked_reason == 'Blocked Reason'
 
