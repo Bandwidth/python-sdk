@@ -38,7 +38,7 @@ class VerificationUpdateRequest(BaseModel):
     message_volume: Annotated[int, Field(le=10000000, strict=True, ge=10)] = Field(description="Estimated monthly volume of messages from the toll-free number.", alias="messageVolume")
     use_case: Annotated[str, Field(min_length=0, strict=True, max_length=500)] = Field(description="The category of the use case. Must be a single value that exactly matches one of the values returned by `GET /tollFreeVerification/useCases`. Starting February 2, 2027, requests with a value that is not on that list will be rejected.", alias="useCase")
     use_case_summary: Annotated[str, Field(min_length=0, strict=True, max_length=500)] = Field(description="A general idea of the use case and customer.", alias="useCaseSummary")
-    production_message_content: Annotated[str, Field(min_length=0, strict=True, max_length=500)] = Field(description="Example of message content.", alias="productionMessageContent")
+    production_message_content: Annotated[str, Field(min_length=0, strict=True, max_length=1000)] = Field(description="Example of message content.", alias="productionMessageContent")
     opt_in_workflow: OptInWorkflow = Field(alias="optInWorkflow")
     additional_information: Optional[Annotated[str, Field(min_length=0, strict=True, max_length=500)]] = Field(default=None, description="Any additional information.", alias="additionalInformation")
     isv_reseller: Optional[Annotated[str, Field(min_length=0, strict=True, max_length=500)]] = Field(default=None, description="ISV name.", alias="isvReseller")

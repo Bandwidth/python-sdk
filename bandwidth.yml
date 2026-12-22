@@ -3846,16 +3846,37 @@ components:
             verstat: TN-Validation-Passed
             attestationIndicator: A
             originatingId: abc123
+        requestedAttestationLevel:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/attestationLevelEnum'
+          example: A
+          description: >-
+            The `requestedAttestationLevel` provided in the Create Call request
+            or the
+
+            [`<Transfer>`](/docs/voice/bxml/transfer) verb that created this
+            call, if any. This is the level you
+
+            requested, which can differ from the level the call is ultimately
+            signed with.
         identity:
           nullable: true
           type: string
           description: >-
-            The value of the `Identity` header from the inbound invite
+            The `Identity` header value associated with the call.
 
-            request. Only present for inbound calls and if the account is
-            configured
+            For inbound calls, this is the value of the `Identity` header from
+            the inbound invite
 
-            to forward this header.
+            request, present only if the account is configured to forward this
+            header.
+
+            For outbound calls, this is the `identity` value provided in the
+            Create Call request or the
+
+            [`<Transfer>`](/docs/voice/bxml/transfer) verb that created this
+            call, if any.
           example: eyJhbGciOiJFUzI1NiIsInBwdCI6InNoYWtlbiIsInR5cCI6InBhc3Nwb3J0IiwieDV1IjoiaHR0cHM6Ly9idy1zaGFrZW4tY2VydC1wdWIuczMuYW1hem9uYXdzLmNvbS9iYW5kd2lkdGgtc2hha2VuLWNlcnRfMjAyMzA3MTYucGVtIn0.eyJhdHRlc3QiOiJBIiwiZGVzdCI6eyJ0biI6WyIxOTg0MjgyMDI4MCJdfSwiaWF0IjoxNjU2NTM0MzM2LCJvcmlnIjp7InRuIjoiMTkxOTQ0NDI2ODMifSwib3JpZ2lkIjoiNDk0NTlhOGEtNDJmNi0zNTFjLTkzNjEtYWRmNTdhOWUwOGNhIn0.56un9sRw_uH-sbJvnUsqdevlVxbOVjn8MVlGTlBMicjaZuRRwxfiNp-C9zYCMKTTCbc-QdYPN05F61XNVN4D3w;info=<https://bw-shaken-cert-pub.s3.amazonaws.com/bandwidth-shaken-cert_20230716.pem>;alg=ES256;ppt=shaken
         enqueuedTime:
           nullable: true
@@ -6407,9 +6428,17 @@ components:
         example: 'optInWorkflowImageURLs: Entries must be a valid array of objects.'
     tfvCallbackStatusEnum:
       type: string
+      description: >-
+        The status reported by the webhook.
+
+
+        `BW_VETTING_SUCCESS` means the verification submission has passed
+        Bandwidth's vetting. **This value will be sent starting February 2,
+        2027.**
       enum:
         - VERIFIED
         - UNVERIFIED
+        - BW_VETTING_SUCCESS
       example: VERIFIED
     tfvUnverifiedStatus:
       type: string
@@ -6479,7 +6508,7 @@ components:
         resubmission.
 
 
-        The existing `status` field is unchanged and is still returned.
+        The existing `status` field is still returned.
 
 
         This field is `null` or omitted if it has no value.
@@ -6516,7 +6545,7 @@ components:
         `verificationStatus`.
 
 
-        The existing `status` field is unchanged and is still returned.
+        The existing `status` field is still returned.
 
 
         This field is `null` or omitted if it has no value.
@@ -7180,7 +7209,7 @@ components:
       type: string
       description: Example of message content.
       minLength: 0
-      maxLength: 500
+      maxLength: 1000
       nullable: false
       example: Production message content
     webhookSubscriptionsListBody:
@@ -7422,10 +7451,18 @@ components:
           description: The type of registered business.
     tfvStatusEnum:
       type: string
+      description: >-
+        The status of the toll-free verification.
+
+
+        `BW_VETTING_SUCCESS` means the verification submission has passed
+        Bandwidth's vetting. **This value will be returned starting February 2,
+        2027.**
       enum:
         - VERIFIED
         - UNVERIFIED
         - PENDING
+        - BW_VETTING_SUCCESS
       example: VERIFIED
     sharedSecretKey:
       description: >-

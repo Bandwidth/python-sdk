@@ -21,7 +21,7 @@ from typing_extensions import Self
 
 class TfvCallbackStatusEnum(str, Enum):
     """
-    TfvCallbackStatusEnum
+    The status reported by the webhook.  `BW_VETTING_SUCCESS` means the verification submission has passed Bandwidth's vetting. **This value will be sent starting February 2, 2027.**
     """
 
     """
@@ -29,6 +29,7 @@ class TfvCallbackStatusEnum(str, Enum):
     """
     VERIFIED = 'VERIFIED'
     UNVERIFIED = 'UNVERIFIED'
+    BW_VETTING_SUCCESS = 'BW_VETTING_SUCCESS'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:
