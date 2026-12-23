@@ -21,6 +21,7 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from bandwidth.models.attestation_level_enum import AttestationLevelEnum
 from bandwidth.models.call_direction_enum import CallDirectionEnum
 from typing import Optional, Set
 from typing_extensions import Self
@@ -38,7 +39,8 @@ class CallState(BaseModel):
     direction: Optional[CallDirectionEnum] = None
     state: Optional[StrictStr] = Field(default=None, description="The current state of the call. Current possible values are `queued`, `initiated`, `answered` and `disconnected`. Additional states may be added in the future, so your application must be tolerant of unknown values.")
     stir_shaken: Optional[Dict[str, StrictStr]] = Field(default=None, description="For inbound calls, the Bandwidth STIR/SHAKEN implementation will verify the information provided in the inbound invite request `Identity` header. The verification status is stored in the call state `stirShaken` property as follows.  | Property          | Description | |:------------------|:------------| | verstat | (optional) The verification status indicating whether the verification was successful or not. Possible values are `TN-Validation-Passed` or `TN-Validation-Failed`. | | attestationIndicator | (optional) The attestation level verified by Bandwidth. Possible values are `A` (full), `B` (partial) or `C` (gateway). | | originatingId | (optional) A unique origination identifier. |  Note that these are common properties but that the `stirShaken` object is free form and can contain other key-value pairs.  More information: [Understanding STIR/SHAKEN](https://www.bandwidth.com/regulations/stir-shaken).", alias="stirShaken")
-    identity: Optional[StrictStr] = Field(default=None, description="The value of the `Identity` header from the inbound invite request. Only present for inbound calls and if the account is configured to forward this header.")
+    requested_attestation_level: Optional[AttestationLevelEnum] = Field(default=None, description="The `requestedAttestationLevel` provided in the Create Call request or the [`<Transfer>`](/docs/voice/bxml/transfer) verb that created this call, if any. This is the level you requested, which can differ from the level the call is ultimately signed with.", alias="requestedAttestationLevel")
+    identity: Optional[StrictStr] = Field(default=None, description="The `Identity` header value associated with the call. For inbound calls, this is the value of the `Identity` header from the inbound invite request, present only if the account is configured to forward this header. For outbound calls, this is the `identity` value provided in the Create Call request or the [`<Transfer>`](/docs/voice/bxml/transfer) verb that created this call, if any.")
     enqueued_time: Optional[datetime] = Field(default=None, description="The time this call was placed in queue.", alias="enqueuedTime")
     start_time: Optional[datetime] = Field(default=None, description="The time the call was initiated, in ISO 8601 format. `null` if the call is still in your queue.", alias="startTime")
     answer_time: Optional[datetime] = Field(default=None, description="Populated once the call has been answered, with the time in ISO 8601 format.", alias="answerTime")
@@ -48,7 +50,7 @@ class CallState(BaseModel):
     error_id: Optional[StrictStr] = Field(default=None, description="Populated only if the call ended with an error, with a Bandwidth internal id that references the error event.", alias="errorId")
     last_update: Optional[datetime] = Field(default=None, description="The last time the call had a state update, in ISO 8601 format.", alias="lastUpdate")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["applicationId", "accountId", "callId", "parentCallId", "to", "from", "direction", "state", "stirShaken", "identity", "enqueuedTime", "startTime", "answerTime", "endTime", "disconnectCause", "errorMessage", "errorId", "lastUpdate"]
+    __properties: ClassVar[List[str]] = ["applicationId", "accountId", "callId", "parentCallId", "to", "from", "direction", "state", "stirShaken", "requestedAttestationLevel", "identity", "enqueuedTime", "startTime", "answerTime", "endTime", "disconnectCause", "errorMessage", "errorId", "lastUpdate"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -105,6 +107,11 @@ class CallState(BaseModel):
         # and model_fields_set contains the field
         if self.stir_shaken is None and "stir_shaken" in self.model_fields_set:
             _dict['stirShaken'] = None
+
+        # set to None if requested_attestation_level (nullable) is None
+        # and model_fields_set contains the field
+        if self.requested_attestation_level is None and "requested_attestation_level" in self.model_fields_set:
+            _dict['requestedAttestationLevel'] = None
 
         # set to None if identity (nullable) is None
         # and model_fields_set contains the field
@@ -167,6 +174,7 @@ class CallState(BaseModel):
             "direction": obj.get("direction"),
             "state": obj.get("state"),
             "stirShaken": obj.get("stirShaken"),
+            "requestedAttestationLevel": obj.get("requestedAttestationLevel"),
             "identity": obj.get("identity"),
             "enqueuedTime": obj.get("enqueuedTime"),
             "startTime": obj.get("startTime"),

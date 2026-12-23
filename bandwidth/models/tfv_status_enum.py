@@ -21,7 +21,7 @@ from typing_extensions import Self
 
 class TfvStatusEnum(str, Enum):
     """
-    TfvStatusEnum
+    The status of the toll-free verification.  `BW_VETTING_SUCCESS` means the verification submission has passed Bandwidth's vetting. **This value will be returned starting February 2, 2027.**
     """
 
     """
@@ -30,6 +30,7 @@ class TfvStatusEnum(str, Enum):
     VERIFIED = 'VERIFIED'
     UNVERIFIED = 'UNVERIFIED'
     PENDING = 'PENDING'
+    BW_VETTING_SUCCESS = 'BW_VETTING_SUCCESS'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:
