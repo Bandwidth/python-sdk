@@ -30,6 +30,7 @@ class TestTfvCallbackStatusEnum(unittest.TestCase):
         """Test TfvCallbackStatusEnum"""
         assert TfvCallbackStatusEnum('VERIFIED') == 'VERIFIED'
         assert TfvCallbackStatusEnum('UNVERIFIED') == 'UNVERIFIED'
+        assert TfvCallbackStatusEnum('BW_VETTING_SUCCESS') == 'BW_VETTING_SUCCESS'
 
 if __name__ == '__main__':
     unittest.main()

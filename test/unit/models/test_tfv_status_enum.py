@@ -31,6 +31,7 @@ class TestTfvStatusEnum(unittest.TestCase):
         assert TfvStatusEnum('VERIFIED') == 'VERIFIED'
         assert TfvStatusEnum('UNVERIFIED') == 'UNVERIFIED'
         assert TfvStatusEnum('PENDING') == 'PENDING'
+        assert TfvStatusEnum('BW_VETTING_SUCCESS') == 'BW_VETTING_SUCCESS'
 
 if __name__ == '__main__':
     unittest.main()
