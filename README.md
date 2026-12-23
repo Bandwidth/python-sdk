@@ -16,26 +16,17 @@ Python 3.9+
 ## Installation & Usage
 ### pip install
 
-If the python package is hosted on a repository, you can install directly using:
+Install the latest release from [PyPI](https://pypi.org/project/bandwidth-sdk/):
+
+```sh
+pip install bandwidth-sdk
+```
+
+To try changes that haven't been released yet, install from GitHub instead:
 
 ```sh
 pip install git+https://github.com/bandwidth/python-sdk.git
 ```
-(you may need to run `pip` with root permission: `sudo pip install git+https://github.com/bandwidth/python-sdk.git`)
-
-Then import the package:
-```python
-import bandwidth
-```
-
-### Setuptools
-
-Install via [Setuptools](http://pypi.python.org/pypi/setuptools).
-
-```sh
-python setup.py install --user
-```
-(or `sudo python setup.py install` to install the package for all users)
 
 Then import the package:
 ```python
