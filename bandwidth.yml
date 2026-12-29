@@ -6532,17 +6532,22 @@ components:
 
         - `BW_VETTING_SUCCESS`: The submission has passed Bandwidth's vetting.
 
+        - `PARTNER_REVIEW`: The submission has been handed to Bandwidth's
+        third-party verification partner, which has not made its decision yet.
+        It stays in this status until the partner decides, and then becomes
+        `APPROVED` or `REJECTED`.
+
         - `APPROVED`: The submission was approved.
 
         - `REJECTED`: The submission was rejected.
 
 
-        A pending submission does not change `verificationStatus`, and a
-        rejected one does not always change it. A verified number can have
-        `verificationStatus` `VERIFIED` with `submissionStatus` `PENDING`, or
-        with `REJECTED` if the rejection came from Bandwidth's review or while
-        the submission still qualifies for resubmission. See
-        `verificationStatus`.
+        A pending submission or a submission in partner review does not change
+        `verificationStatus`, and a rejected one does not always change it. A
+        verified number can have `verificationStatus` `VERIFIED` with
+        `submissionStatus` `PENDING` or `PARTNER_REVIEW`, or with `REJECTED` if
+        the rejection came from Bandwidth's review or while the submission still
+        qualifies for resubmission. See `verificationStatus`.
 
 
         The existing `status` field is still returned.
@@ -6557,6 +6562,7 @@ components:
         - APPROVED
         - REJECTED
         - BW_VETTING_SUCCESS
+        - PARTNER_REVIEW
       example: APPROVED
     rejectionCode:
       type: string
