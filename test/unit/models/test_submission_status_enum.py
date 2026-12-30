@@ -32,6 +32,7 @@ class TestSubmissionStatusEnum(unittest.TestCase):
         assert SubmissionStatusEnum('APPROVED') == 'APPROVED'
         assert SubmissionStatusEnum('REJECTED') == 'REJECTED'
         assert SubmissionStatusEnum('BW_VETTING_SUCCESS') == 'BW_VETTING_SUCCESS'
+        assert SubmissionStatusEnum('PARTNER_REVIEW') == 'PARTNER_REVIEW'
 
 if __name__ == '__main__':
     unittest.main()
